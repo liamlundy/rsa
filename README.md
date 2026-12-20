@@ -30,7 +30,7 @@ encrypted by one can be decrypted by the other.
 
 ## Python
 
-Requires Python 3.14+ and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.14 or newer (tested on 3.14 and 3.15) and [uv](https://docs.astral.sh/uv/).
 
 ```sh
 uv sync
@@ -51,7 +51,7 @@ assert decrypt_bytes(ciphertext, d, n) == b"hello"
 
 ## Rust
 
-Requires a Rust toolchain with edition 2024 support.
+Requires Rust 1.87 or newer.
 
 ```sh
 cargo run --release -- generate-keys --key-size 2048 --key-name my_key

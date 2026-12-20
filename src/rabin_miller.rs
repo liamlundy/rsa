@@ -1,6 +1,6 @@
-use num_bigint::{BigUint, RandBigInt};
+use num_bigint::BigUint;
 use num_traits::{One, Zero};
-use rand::thread_rng;
+use rand::RngExt;
 
 pub fn is_prime(n: &BigUint, k: u32) -> bool {
     let zero = BigUint::zero();
@@ -27,10 +27,10 @@ pub fn is_prime(n: &BigUint, k: u32) -> bool {
     }
     // r >= 1 here: n is odd so n-1 is even, guaranteeing at least one iteration above.
 
-    let mut rng = thread_rng();
+    let mut rng = rand::rng();
 
     'outer: for _ in 0..k {
-        let a = rng.gen_biguint_range(&two, &(n - &one));
+        let a = rng.random_range(two.clone()..n_minus_1.clone());
         let mut x = a.modpow(&d, n);
 
         if x == one || x == n_minus_1 {
@@ -53,11 +53,10 @@ pub fn is_prime(n: &BigUint, k: u32) -> bool {
 pub fn get_random_odd_number(num_bits: usize) -> BigUint {
     assert!(num_bits > 1, "Number of bits must be at least 2");
 
-    let mut rng = thread_rng();
+    let mut rng = rand::rng();
     let lower = BigUint::one() << (num_bits - 2);
     let upper = (BigUint::one() << (num_bits - 1)) - BigUint::one();
-    // gen_biguint_range is [lower, upper), so upper+1 to make it inclusive
-    let r = rng.gen_biguint_range(&lower, &(upper + BigUint::one()));
+    let r = rng.random_range(lower..=upper);
     r * BigUint::from(2u32) + BigUint::one()
 }
 

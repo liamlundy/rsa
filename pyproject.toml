@@ -9,15 +9,15 @@ readme = "README.md"
 license= "MIT"
 requires-python = ">=3.14.3"
 dependencies = [
-    "click>=8.3.1",
+    "click>=8.5.1",
 ]
 
 [dependency-groups]
 dev = [
-    "pytest>=9.0.2",
-    "pytest-benchmark>=5.1.0",
+    "pytest>=9.2.0",
+    "pytest-benchmark>=5.3.1",
     "pytest-cov>=7.1.0",
-    "ruff>=0.15.8",
+    "ruff>=0.17.8",
 ]
 
 [project.scripts]
@@ -36,5 +36,5 @@ per-file-ignores = { "test/*" = ["E501"] }
 module-root = "src-python"
 
 [build-system]
-requires = ["uv_build>=0.11.2,<0.12"]
+requires = ["uv_build>=0.14.0,<0.15"]
 build-backend = "uv_build"
