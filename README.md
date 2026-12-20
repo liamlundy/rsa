@@ -91,4 +91,4 @@ Input files can contain any bytes, not just text.
 
 ## License
 
-See [LICENSE.md](LICENSE.md).
+MIT. See [LICENSE.md](LICENSE.md).
