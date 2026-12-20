@@ -1,5 +1,10 @@
 # RSA
 
+[![CI](https://github.com/liamlundy/rsa/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/liamlundy/rsa/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
+[![Python 3.14+](https://img.shields.io/badge/python-3.14%2B-3776AB.svg?logo=python&logoColor=white)](pyproject.toml)
+[![Rust 1.87+](https://img.shields.io/badge/rust-1.87%2B-CE422B.svg?logo=rust&logoColor=white)](Cargo.toml)
+
 A from-scratch implementation of textbook RSA in two languages:
 
 - **Python** (`src-python/rsa`): pure Python, no dependencies beyond `click` for the CLI.
@@ -30,7 +35,7 @@ encrypted by one can be decrypted by the other.
 
 ## Python
 
-Requires Python 3.14+ and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.14 or newer (tested on 3.14 and 3.15) and [uv](https://docs.astral.sh/uv/).
 
 ```sh
 uv sync
@@ -51,7 +56,7 @@ assert decrypt_bytes(ciphertext, d, n) == b"hello"
 
 ## Rust
 
-Requires a Rust toolchain with edition 2024 support.
+Requires Rust 1.87 or newer.
 
 ```sh
 cargo run --release -- generate-keys --key-size 2048 --key-name my_key
