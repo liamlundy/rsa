@@ -1,4 +1,6 @@
 #!/bin/bash
+set -e
 
-ruff format .
-ruff check --fix .
+uv run ruff format .
+uv run ruff check --fix .
+cargo fmt

@@ -1,5 +1,4 @@
 import pytest
-
 from rsa.utils.rabin_miller import choose_prime, get_random_odd_number, is_prime
 
 
@@ -19,7 +18,7 @@ class TestIsPrime:
 class TestGetRandomOddNumber:
     def test_get_random_odd_number_1_bit(self):
         num_bits = 1
-        with pytest.raises(AssertionError):
+        with pytest.raises(ValueError):
             get_random_odd_number(num_bits)
 
     def test_get_random_odd_number_2_bit(self):
