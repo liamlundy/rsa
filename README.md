@@ -1,5 +1,10 @@
 # RSA
 
+[![CI](https://github.com/liamlundy/rsa/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/liamlundy/rsa/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
+[![Python 3.14+](https://img.shields.io/badge/python-3.14%2B-3776AB.svg?logo=python&logoColor=white)](pyproject.toml)
+[![Rust 1.87+](https://img.shields.io/badge/rust-1.87%2B-CE422B.svg?logo=rust&logoColor=white)](Cargo.toml)
+
 A from-scratch implementation of textbook RSA in two languages:
 
 - **Python** (`src-python/rsa`): pure Python, no dependencies beyond `click` for the CLI.
