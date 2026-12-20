@@ -3,7 +3,19 @@ import click
 from .rsa import decrypt_bytes, encrypt_bytes
 from .rsa import generate_keys as gen_keys
 
-CHUNK_SIZE = 64
+
+def write_key(path: str, header: str, key: int, n: int) -> None:
+    with open(path, "w") as f:
+        f.write(f"{header}\n{key}\n{n}\n")
+
+
+def read_key(path: str) -> tuple[int, int]:
+    """Read a key file written by 'write_key'. Returns (exponent, modulus)."""
+    with open(path) as f:
+        f.readline()  # header line ("Public Key" / "Private Key")
+        key = int(f.readline().strip())
+        n = int(f.readline().strip())
+    return key, n
 
 
 @click.group()
@@ -17,18 +29,17 @@ def cli():
     "--key-size", default=2048, help="Key size in bits (default: 2048)", type=int
 )
 @click.option(
-    "--key-name", default="rsa_key", help="Output file for keys (default: rsa_key)"
+    "--key-name",
+    default="rsa_key",
+    help="Output filename prefix for keys (default: rsa_key)",
 )
 def generate_keys(e: int, key_size: int, key_name: str):
-    public_key, private_key, n = gen_keys(e=e, key_size=key_size)
-    with open(f"{key_name}.public", "w") as f:
-        f.write("Public Key\n")
-        f.write(f"{public_key}\n")
-        f.write(f"{n}\n")
-    with open(f"{key_name}.private", "w") as f:
-        f.write("Private Key\n")
-        f.write(f"{private_key}\n")
-        f.write(f"{n}\n")
+    try:
+        public_key, private_key, n = gen_keys(e=e, key_size=key_size)
+    except ValueError as err:
+        raise click.BadParameter(str(err)) from err
+    write_key(f"{key_name}.public", "Public Key", public_key, n)
+    write_key(f"{key_name}.private", "Private Key", private_key, n)
     click.echo(f"Keys generated and saved to {key_name}")
 
 
@@ -42,17 +53,11 @@ def generate_keys(e: int, key_size: int, key_name: str):
 )
 def encrypt_file(input_file: str, output_file: str, public_key_file: str):
     click.echo(f"Encrypting {input_file} and saving to {output_file}")
-    with open(public_key_file, "r") as f:
-        f.readline()
-        public_key = int(f.readline().strip())
-        n = int(f.readline().strip())
-    with open(input_file, "r") as f:
-        plaintext = f.read()  # string
-        plain_bytes = plaintext.encode()  # bytes
-    print(f"n ({n.bit_length() // 8}): {n}")
-    encrypted = encrypt_bytes(plain_bytes, public_key, n)
+    public_key, n = read_key(public_key_file)
+    with open(input_file, "rb") as f:
+        plain_bytes = f.read()
     with open(output_file, "wb") as f:
-        f.write(encrypted)
+        f.write(encrypt_bytes(plain_bytes, public_key, n))
 
 
 @cli.command("decrypt-file")
@@ -61,23 +66,19 @@ def encrypt_file(input_file: str, output_file: str, public_key_file: str):
     "--output-file", default="decrypted.txt", help="Output file for decrypted data"
 )
 @click.option(
-    "--private-key-file",
-    "-k",
-    required=True,
-    help="Private key file path for decryption",
+    "--private-key-file", "-k", required=True, help="Private key file for decryption"
 )
 def decrypt_file(input_file: str, output_file: str, private_key_file: str):
     click.echo(f"Decrypting {input_file} and saving to {output_file}")
-    with open(private_key_file, "r") as f:
-        f.readline()
-        private_key = int(f.readline().strip())
-        n = int(f.readline().strip())
+    private_key, n = read_key(private_key_file)
     with open(input_file, "rb") as f:
         encrypted = f.read()
-    decrypted = decrypt_bytes(encrypted, private_key, n, chunk_size=CHUNK_SIZE * 8)
-    print(decrypted)
-    with open(output_file, "w") as f:
-        f.write(decrypted.decode())
+    try:
+        decrypted = decrypt_bytes(encrypted, private_key, n)
+    except ValueError as err:
+        raise click.ClickException(str(err)) from err
+    with open(output_file, "wb") as f:
+        f.write(decrypted)
 
 
 if __name__ == "__main__":

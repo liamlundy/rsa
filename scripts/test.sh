@@ -1,3 +1,9 @@
 #!/bin/bash
+set -e
 
-pytest --cov=src --cov-report=html --cov-report=term
+echo "=== Python tests ==="
+uv run pytest --cov=src-python --cov-report=html --cov-report=term "$@"
+
+echo ""
+echo "=== Rust tests ==="
+cargo test

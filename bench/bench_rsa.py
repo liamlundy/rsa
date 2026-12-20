@@ -5,6 +5,7 @@ Run with:
     uv run pytest bench/ --benchmark-only
     uv run pytest bench/ --benchmark-only --benchmark-sort=mean
 """
+
 import pytest
 from rsa.rsa import decrypt_bytes, encrypt_bytes, generate_keys
 from rsa.utils.rabin_miller import choose_prime, is_prime
@@ -131,7 +132,7 @@ def test_is_prime_small(benchmark):
 
 
 def test_is_prime_large(benchmark):
-    # 512-bit known prime for a stable, non-random benchmark
+    # 1024-bit prime from RFC 2409 (Oakley Group 2) for a stable benchmark
     p = int(
         "ffffffffffffffffc90fdaa22168c234c4c6628b80dc1cd1"
         "29024e088a67cc74020bbea63b139b22514a08798e3404dd"
